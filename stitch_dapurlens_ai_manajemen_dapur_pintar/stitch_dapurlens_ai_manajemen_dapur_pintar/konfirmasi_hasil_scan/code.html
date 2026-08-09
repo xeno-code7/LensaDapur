@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Periksa Hasil Scan - DapurLens AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9ff",
+                        "surface-bright": "#f7f9ff",
+                        "secondary-fixed-dim": "#ffb873",
+                        "background": "#f7f9ff",
+                        "surface-container": "#e4effd",
+                        "on-secondary-fixed": "#2d1600",
+                        "primary-fixed": "#a4f3ca",
+                        "primary-fixed-dim": "#88d6af",
+                        "outline-variant": "#bec9c1",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "tertiary-fixed": "#70fda7",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#002113",
+                        "tertiary-container": "#008048",
+                        "on-background": "#121d26",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcbf",
+                        "primary": "#096444",
+                        "on-tertiary-container": "#d0ffda",
+                        "surface-variant": "#d9e3f1",
+                        "secondary": "#8c5000",
+                        "on-error-container": "#93000a",
+                        "outline": "#6f7a72",
+                        "tertiary": "#006437",
+                        "surface-tint": "#176b4b",
+                        "primary-container": "#2e7d5b",
+                        "surface-container-low": "#edf4ff",
+                        "inverse-primary": "#88d6af",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3f4943",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#00210e",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#d0ffe3",
+                        "inverse-on-surface": "#e8f2ff",
+                        "secondary-container": "#fda548",
+                        "surface-dim": "#d1dbe8",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d9e3f1",
+                        "surface-container-high": "#dfe9f7",
+                        "on-secondary-fixed-variant": "#6a3b00",
+                        "inverse-surface": "#27313c",
+                        "on-secondary-container": "#6e3d00",
+                        "tertiary-fixed-dim": "#51df8e",
+                        "on-surface": "#121d26",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "lg": "24px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "interactive-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "interactive-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+        .shadow-soft { box-shadow: 0 4px 12px -2px rgba(0,0,0,0.04); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:hidden">
+<!-- TopAppBar (Transactional - Hidden for this flow based on prompt intent, but we'll include a back nav as requested in the design) -->
+<header class="flex justify-between items-center w-full px-container-margin h-16 bg-surface z-10 sticky top-0">
+<button aria-label="Kembali" class="p-2 -ml-2 rounded-full hover:bg-surface-variant transition-colors text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">DapurLens AI</h1>
+<div class="w-10"></div> <!-- Placeholder for balance -->
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-container-margin pt-sm pb-[120px] overflow-y-auto hide-scrollbar">
+<!-- Header Section -->
+<div class="mb-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Periksa Hasil Scan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Pastikan nama dan jumlah bahan sudah sesuai.</p>
+</div>
+<!-- Detected Items List -->
+<div class="flex flex-col gap-md">
+<!-- Item 1: Bayam -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-soft border border-surface-container-high flex flex-col gap-sm">
+<div class="flex items-start gap-sm">
+<img alt="Bayam" class="w-[64px] h-[64px] rounded-lg object-cover bg-surface-container flex-shrink-0" data-alt="A clean, flat-organic illustration of fresh green spinach leaves tied in a bunch, resting on a soft off-white background. The style is modern, approachable, and uses a gentle shadow to give a sense of depth, typical of a high-quality SaaS culinary app. Colors are vibrant fresh greens against neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB09qMuhS8uwvXDRN7-QJkBtePLE2DI2nOxhPzxPGibL568VkyQZbK_VtIifBzUyGcsRy7BwwjZOL9lVLVL-9cMBWpTbfzIUhdhvsO7H-EV340U9kz4SZZ9c4-pOwfD4FyTzJHfcQeQ91yna1624_UyRF6cbFd6C8Xbn7ive2_tjMaGue4qiE5uwuGzfhQrdjXik726qI9OAFdEpo4bBXuunTSSua4LiJhoxdxl0JZW0MnPWoPMv5RX"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-interactive-lg text-interactive-lg text-on-surface truncate pr-2">Bayam</h3>
+<div class="flex items-center gap-1 bg-primary-container/10 px-2 py-0.5 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps text-primary">96%</span>
+</div>
+</div>
+<div class="flex gap-2 mb-2">
+<select class="font-body-md text-body-md text-on-surface-variant bg-surface-container-low border-none rounded-lg h-[36px] pl-3 pr-8 py-1 focus:ring-1 focus:ring-primary appearance-none">
+<option>1 ikat</option>
+<option>2 ikat</option>
+</select>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-surface-container-high mt-1">
+<div class="flex gap-2">
+<button class="bg-primary text-on-primary font-body-md text-body-md px-3 py-1.5 rounded-full text-[13px]">Kulkas</button>
+<button class="bg-surface-container-low text-on-surface-variant font-body-md text-body-md px-3 py-1.5 rounded-full text-[13px]">Pantry</button>
+</div>
+<div class="flex gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 hover:bg-error-container hover:text-error rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Item 2: Tahu putih -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-soft border border-surface-container-high flex flex-col gap-sm">
+<div class="flex items-start gap-sm">
+<img alt="Tahu putih" class="w-[64px] h-[64px] rounded-lg object-cover bg-surface-container flex-shrink-0" data-alt="A clean, flat-organic illustration of four square blocks of white tofu stacked neatly on a soft off-white background. The style is modern, approachable, and uses a gentle shadow to give a sense of depth, typical of a high-quality SaaS culinary app. Colors are creamy whites and soft greys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_q2JXbF6Fq_t0qT3zaPQ581q0iq3OzhXWOXwA-iRk47Yelg3wjOmardqGiqlIHOxnPinLrQ26t83i82RsZ50TpofXNjommlIUze8cL1P1rp0jnF1V5woJXLe9j3bhrBMyEhFlS9SmUGliEDvC5diX1tr_S7MVUa6OP1r54BLlyy68fMaUYfG_n06IA1ZrVYH7SuLBx7g5MAzD5n0vfBahNHkIM3DJ1KgWqJm1vWTlLNyWPoCHu3Gf"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-interactive-lg text-interactive-lg text-on-surface truncate pr-2">Tahu putih</h3>
+<div class="flex items-center gap-1 bg-primary-container/10 px-2 py-0.5 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps text-primary">91%</span>
+</div>
+</div>
+<div class="flex gap-2 mb-2">
+<select class="font-body-md text-body-md text-on-surface-variant bg-surface-container-low border-none rounded-lg h-[36px] pl-3 pr-8 py-1 focus:ring-1 focus:ring-primary appearance-none">
+<option>4 potong</option>
+<option>5 potong</option>
+</select>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-surface-container-high mt-1">
+<div class="flex gap-2">
+<button class="bg-primary text-on-primary font-body-md text-body-md px-3 py-1.5 rounded-full text-[13px]">Kulkas</button>
+<button class="bg-surface-container-low text-on-surface-variant font-body-md text-body-md px-3 py-1.5 rounded-full text-[13px]">Freezer</button>
+</div>
+<div class="flex gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 hover:bg-error-container hover:text-error rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Item 3: Telur ayam -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-soft border border-surface-container-high flex flex-col gap-sm">
+<div class="flex items-start gap-sm">
+<img alt="Telur ayam" class="w-[64px] h-[64px] rounded-lg object-cover bg-surface-container flex-shrink-0" data-alt="A clean, flat-organic illustration of six brown chicken eggs in a small cardboard carton on a soft off-white background. The style is modern, approachable, and uses a gentle shadow to give a sense of depth, typical of a high-quality SaaS culinary app. Colors are warm browns and tans." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmQan0XFv3nd6KvzP6-ID32QwQeyd9JP5v9V0Ux5hq3iCmzEwIDCCteJHFdUSoEjIpICD4g6jVfhxdJkLRFCciEsALGYBNQffFI2yXWUL0WhGEnKt7FaFRuWRHpU0GsCGf2WpN5XIA7DNizi_TUIbeMraIXcznd6FLWKL453REpvNlEu-3X3PnsYa8-VEc57eHscLOKxuTnCP1uhjVdD5LHD78uZnQBGs7M_TfVEX3pAjSNiMWw6xh"/>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-interactive-lg text-interactive-lg text-on-surface truncate pr-2">Telur ayam</h3>
+<div class="flex items-center gap-1 bg-primary-container/10 px-2 py-0.5 rounded-full flex-shrink-0">
+<span class="material-symbols-outlined text-primary text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-caps text-label-caps text-primary">98%</span>
+</div>
+</div>
+<div class="flex gap-2 mb-2">
+<select class="font-body-md text-body-md text-on-surface-variant bg-surface-container-low border-none rounded-lg h-[36px] pl-3 pr-8 py-1 focus:ring-1 focus:ring-primary appearance-none">
+<option>6 butir</option>
+<option>12 butir</option>
+</select>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-surface-container-high mt-1">
+<div class="flex gap-2">
+<button class="bg-primary text-on-primary font-body-md text-body-md px-3 py-1.5 rounded-full text-[13px]">Kulkas</button>
+<button class="bg-surface-container-low text-on-surface-variant font-body-md text-body-md px-3 py-1.5 rounded-full text-[13px]">Pantry</button>
+</div>
+<div class="flex gap-1 text-on-surface-variant">
+<button class="p-1.5 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-1.5 hover:bg-error-container hover:text-error rounded-full transition-colors"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Add Item Button -->
+<button class="flex items-center justify-center gap-2 py-3 mt-2 text-primary font-interactive-lg text-interactive-lg hover:bg-primary-container/10 rounded-xl transition-colors w-full border border-dashed border-outline-variant">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                Tambah Bahan
+            </button>
+</div>
+</main>
+<!-- Bottom Action Bar (Contextual to this screen) -->
+<div class="fixed bottom-0 w-full p-container-margin pb-safe glass-panel border-t border-surface-container-high z-40">
+<button class="w-full h-[48px] bg-primary text-on-primary font-interactive-lg text-interactive-lg rounded-xl flex items-center justify-center shadow-[0_4px_12px_rgba(9,100,68,0.2)] active:scale-[0.98] transition-transform">
+            Simpan ke Inventaris
+        </button>
+</div>
+</body></html>

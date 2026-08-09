@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Preference Setup - DapurLens AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9ff",
+                        "surface-bright": "#f7f9ff",
+                        "secondary-fixed-dim": "#ffb873",
+                        "background": "#f7f9ff",
+                        "surface-container": "#e4effd",
+                        "on-secondary-fixed": "#2d1600",
+                        "primary-fixed": "#a4f3ca",
+                        "primary-fixed-dim": "#88d6af",
+                        "outline-variant": "#bec9c1",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "tertiary-fixed": "#70fda7",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#002113",
+                        "tertiary-container": "#008048",
+                        "on-background": "#121d26",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcbf",
+                        "primary": "#096444",
+                        "on-tertiary-container": "#d0ffda",
+                        "surface-variant": "#d9e3f1",
+                        "secondary": "#8c5000",
+                        "on-error-container": "#93000a",
+                        "outline": "#6f7a72",
+                        "tertiary": "#006437",
+                        "surface-tint": "#176b4b",
+                        "primary-container": "#2e7d5b",
+                        "surface-container-low": "#edf4ff",
+                        "inverse-primary": "#88d6af",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3f4943",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#00210e",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#d0ffe3",
+                        "inverse-on-surface": "#e8f2ff",
+                        "secondary-container": "#fda548",
+                        "surface-dim": "#d1dbe8",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d9e3f1",
+                        "surface-container-high": "#dfe9f7",
+                        "on-secondary-fixed-variant": "#6a3b00",
+                        "inverse-surface": "#27313c",
+                        "on-secondary-container": "#6e3d00",
+                        "tertiary-fixed-dim": "#51df8e",
+                        "on-surface": "#121d26",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "lg": "24px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "interactive-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "interactive-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .chip-selected {
+            background-color: theme('colors.primary');
+            color: theme('colors.on-primary');
+            border-color: theme('colors.primary');
+        }
+        .chip-unselected {
+            background-color: theme('colors.surface-container-lowest');
+            color: theme('colors.on-surface');
+            border-color: theme('colors.outline-variant');
+        }
+        /* Custom scrollbar for horizontal scrolling chips if needed on small screens */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 md:pb-8 flex flex-col md:items-center">
+<!-- Top App Bar - Linear/Transactional flow, but user intent is setup, using simplified header -->
+<header class="bg-surface dark:bg-surface w-full px-container-margin h-16 flex items-center shadow-[0_1px_2px_rgba(0,0,0,0.05)] md:max-w-2xl md:mx-auto relative z-10 sticky top-0">
+<button aria-label="Go back" class="p-2 -ml-2 text-primary dark:text-primary-fixed hover:bg-surface-variant dark:hover:bg-surface-variant/20 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed ml-4">Atur Dapurmu</h1>
+</header>
+<main class="flex-1 w-full md:max-w-2xl px-container-margin py-lg flex flex-col gap-xl">
+<!-- Introduction -->
+<section class="text-center md:text-left">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-sm">Bantu kami mengenal dapurmu</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Preferensi ini akan membantu DapurLens memberikan rekomendasi resep dan pengingat bahan yang paling pas untukmu.</p>
+</section>
+<form class="flex flex-col gap-lg" onsubmit="event.preventDefault();">
+<!-- Jenis Pengguna -->
+<fieldset class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.04)] border border-surface-container">
+<legend class="font-interactive-lg text-interactive-lg text-on-surface mb-sm w-full">Jenis pengguna</legend>
+<div class="flex flex-wrap gap-sm">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="jenis_pengguna" type="radio" value="Anak Kos"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">Anak Kos</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jenis_pengguna" type="radio" value="Individu"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">Individu</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jenis_pengguna" type="radio" value="Keluarga"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">Keluarga</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jenis_pengguna" type="radio" value="Usaha Katering"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">Usaha Katering</span>
+</div>
+</label>
+</div>
+</fieldset>
+<!-- Jumlah Porsi -->
+<fieldset class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.04)] border border-surface-container">
+<legend class="font-interactive-lg text-interactive-lg text-on-surface mb-sm w-full">Jumlah porsi rata-rata</legend>
+<div class="flex flex-wrap gap-sm">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="jumlah_porsi" type="radio" value="1 orang"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">1 orang</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jumlah_porsi" type="radio" value="2 orang"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">2 orang</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jumlah_porsi" type="radio" value="3–4 orang"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">3–4 orang</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="jumlah_porsi" type="radio" value="&gt;4 orang"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all shadow-sm peer-checked:shadow-[0_4px_8px_rgba(9,100,68,0.2)]">
+<span class="font-body-md text-body-md">&gt;4 orang</span>
+</div>
+</label>
+</div>
+</fieldset>
+<!-- Prioritas -->
+<fieldset class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.04)] border border-surface-container relative overflow-hidden group">
+<!-- Subtle decorative background element for culinary warmth -->
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
+<span class="material-symbols-outlined text-[100px] text-primary" data-icon="restaurant">restaurant</span>
+</div>
+<div class="relative z-10">
+<legend class="font-interactive-lg text-interactive-lg text-on-surface mb-xs w-full">Prioritas utama</legend>
+<p class="text-body-md font-body-md text-on-surface-variant mb-sm">Pilih semua yang sesuai</p>
+<div class="flex flex-wrap gap-sm">
+<label class="cursor-pointer">
+<input class="peer sr-only" name="prioritas" type="checkbox" value="Hemat biaya"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center gap-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="savings">savings</span>
+<span class="font-body-md text-body-md">Hemat biaya</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="prioritas" type="checkbox" value="Kurangi makanan terbuang"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center gap-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="recycling">recycling</span>
+<span class="font-body-md text-body-md">Kurangi makanan terbuang</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="prioritas" type="checkbox" value="Menu sehat"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center gap-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="health_metrics">health_metrics</span>
+<span class="font-body-md text-body-md">Menu sehat</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="prioritas" type="checkbox" value="Masak cepat"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center gap-2 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-primary-container peer-checked:text-on-primary-container peer-checked:border-primary-container transition-all shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="timer">timer</span>
+<span class="font-body-md text-body-md">Masak cepat</span>
+</div>
+</label>
+</div>
+</div>
+</fieldset>
+<!-- Diet -->
+<fieldset class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_6px_-1px_rgba(0,0,0,0.04)] border border-surface-container">
+<legend class="font-interactive-lg text-interactive-lg text-on-surface mb-xs w-full">Preferensi Diet</legend>
+<p class="text-body-md font-body-md text-on-surface-variant mb-sm">Pilih jika ada pantangan</p>
+<div class="flex flex-wrap gap-sm">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="diet" type="radio" value="Tidak ada"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary-container transition-all shadow-sm">
+<span class="font-body-md text-body-md">Tidak ada</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="diet" type="radio" value="Vegetarian"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary-container transition-all shadow-sm">
+<span class="font-body-md text-body-md">Vegetarian</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="diet" type="radio" value="Rendah gula"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary-container transition-all shadow-sm">
+<span class="font-body-md text-body-md">Rendah gula</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="diet" type="radio" value="Rendah garam"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary-container transition-all shadow-sm">
+<span class="font-body-md text-body-md">Rendah garam</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="diet" type="radio" value="Tinggi protein"/>
+<div class="min-h-[48px] min-w-[48px] px-md py-xs flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary-container transition-all shadow-sm">
+<span class="font-body-md text-body-md">Tinggi protein</span>
+</div>
+</label>
+</div>
+</fieldset>
+</form>
+</main>
+<!-- Sticky Bottom Action -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest border-t border-surface-container p-container-margin shadow-[0_-4px_16px_rgba(0,0,0,0.05)] z-20 md:static md:bg-transparent md:border-none md:shadow-none md:pt-0">
+<div class="md:max-w-2xl md:mx-auto">
+<button class="w-full bg-primary hover:bg-surface-tint text-on-primary font-interactive-lg text-interactive-lg min-h-[56px] rounded-xl flex items-center justify-center gap-2 transition-all transform active:scale-[0.98] shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-primary/30">
+<span>Simpan Preferensi</span>
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+</div>
+</div>
+<script>
+        // Optional micro-interactions
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
+            input.addEventListener('change', function() {
+                // Haptic feedback simulation if supported
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+            });
+        });
+    </script>
+</body></html>

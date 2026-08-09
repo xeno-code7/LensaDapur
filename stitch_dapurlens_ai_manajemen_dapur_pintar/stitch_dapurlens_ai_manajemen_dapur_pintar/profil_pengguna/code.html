@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profil - DapurLens AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f7f9ff",
+                      "surface-bright": "#f7f9ff",
+                      "secondary-fixed-dim": "#ffb873",
+                      "background": "#f7f9ff",
+                      "surface-container": "#e4effd",
+                      "on-secondary-fixed": "#2d1600",
+                      "primary-fixed": "#a4f3ca",
+                      "primary-fixed-dim": "#88d6af",
+                      "outline-variant": "#bec9c1",
+                      "on-tertiary-fixed-variant": "#00522c",
+                      "tertiary-fixed": "#70fda7",
+                      "on-primary-fixed-variant": "#005236",
+                      "on-primary-fixed": "#002113",
+                      "tertiary-container": "#008048",
+                      "on-background": "#121d26",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#ffdcbf",
+                      "primary": "#096444",
+                      "on-tertiary-container": "#d0ffda",
+                      "surface-variant": "#d9e3f1",
+                      "secondary": "#8c5000",
+                      "on-error-container": "#93000a",
+                      "outline": "#6f7a72",
+                      "tertiary": "#006437",
+                      "surface-tint": "#176b4b",
+                      "primary-container": "#2e7d5b",
+                      "surface-container-low": "#edf4ff",
+                      "inverse-primary": "#88d6af",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#3f4943",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#00210e",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#d0ffe3",
+                      "inverse-on-surface": "#e8f2ff",
+                      "secondary-container": "#fda548",
+                      "surface-dim": "#d1dbe8",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#d9e3f1",
+                      "surface-container-high": "#dfe9f7",
+                      "on-secondary-fixed-variant": "#6a3b00",
+                      "inverse-surface": "#27313c",
+                      "on-secondary-container": "#6e3d00",
+                      "tertiary-fixed-dim": "#51df8e",
+                      "on-surface": "#121d26",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "lg": "24px",
+                      "container-margin": "20px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "safe": "env(safe-area-inset-bottom)"
+              },
+              "fontFamily": {
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "interactive-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "interactive-lg": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding-bottom: 100px; /* Space for bottom nav */
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid theme('colors.outline-variant');
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center w-full px-container-margin h-16 docked full-width top-0 sticky z-40">
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant/20 rounded-full p-2 transition-transform active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Profil</h1>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant/20 rounded-full p-2 transition-transform active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="px-container-margin py-lg flex flex-col gap-lg max-w-2xl mx-auto">
+<!-- User Profile Card (Bento Style) -->
+<section class="glass-card rounded-xl p-md flex flex-col md:flex-row items-center gap-md relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-container opacity-10 rounded-full blur-2xl"></div>
+<div class="relative w-24 h-24 rounded-full overflow-hidden border-4 border-surface-container-lowest shadow-sm shrink-0">
+<img alt="User Profile Picture" class="w-full h-full object-cover" data-alt="A professional headshot of a smiling Indonesian woman with dark hair tied back, wearing a neat, light-colored apron over a casual top, standing in a bright, modern kitchen setting. Soft, natural daylight illuminates her face, highlighting the approachable and warm aesthetic of a culinary companion app. The background is slightly blurred." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAkRfx4_xR_m-JK3EkYCn5TVU8sgErV2nJzD_ALz3bBafRJJfMZK_2DtW1w0KZekRqoIWHM9uP8G3FxZbdyVveUHLaEWlONZpW0ShN80A-XfyqFao-T__DNf2fb-HlJFJhiL2S8SjoVqOjNlU3RV0tcqq2-p65n5HAgDiOs2nXunDMRHaawUalS_Brv5TZEPxhqeVTPvOTeOes7fYLuhPMsAB-oWcPapRTGohNHPmcfonPL9qkTkjl"/>
+</div>
+<div class="flex flex-col items-center md:items-start text-center md:text-left flex-1 z-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Budi Keluarga</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">budi.keluarga@example.com</p>
+<div class="mt-sm flex items-center gap-xs bg-primary-container text-on-primary-container px-sm py-xs rounded-full font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px]">group</span>
+                    Mode Keluarga (4 Orang)
+                </div>
+</div>
+<button class="absolute top-4 right-4 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</section>
+<!-- Settings List (Glassmorphism Cards) -->
+<section class="flex flex-col gap-md">
+<div class="glass-card rounded-xl overflow-hidden">
+<h3 class="font-headline-md text-headline-md text-on-surface p-md pb-xs">Preferensi Dapur</h3>
+<div class="flex flex-col">
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Preferensi Makanan</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Anggaran Belanja</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-error">
+<span class="material-symbols-outlined">medical_information</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Alergi</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+</div>
+</div>
+<div class="glass-card rounded-xl overflow-hidden">
+<h3 class="font-headline-md text-headline-md text-on-surface p-md pb-xs">Akun &amp; Sistem</h3>
+<div class="flex flex-col">
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Lokasi Harga</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Notifikasi</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">diversity_3</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Anggota Keluarga</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">language</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Bahasa</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+</div>
+</div>
+<div class="glass-card rounded-xl overflow-hidden">
+<div class="flex flex-col">
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Privasi</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Bantuan</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-md hover:bg-surface-variant/50 transition-colors border-b border-outline-variant/30 last:border-0" href="#">
+<div class="flex items-center gap-sm text-on-surface">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">info</span>
+</div>
+<span class="font-interactive-lg text-interactive-lg">Tentang</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
+</div>
+</div>
+<button class="w-full p-md mt-sm rounded-xl border border-error text-error font-interactive-lg text-interactive-lg flex items-center justify-center gap-sm hover:bg-error-container/20 transition-colors">
+<span class="material-symbols-outlined">logout</span>
+                Keluar
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-[80px] bg-surface-container-lowest shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.04)] rounded-t-xl md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 flex-1 h-full" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">home</span>
+<span class="font-label-caps text-label-caps">Beranda</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 flex-1 h-full" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">inventory_2</span>
+<span class="font-label-caps text-label-caps">Inventaris</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 flex-1 h-full relative" href="#">
+<div class="absolute -top-6 bg-secondary-container text-on-secondary-container w-14 h-14 rounded-full flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+</div>
+<span class="font-label-caps text-label-caps mt-8">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 flex-1 h-full" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]">restaurant_menu</span>
+<span class="font-label-caps text-label-caps">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold hover:opacity-80 flex-1 h-full scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[24px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-caps text-label-caps">Profil</span>
+</a>
+</nav>
+<script>
+        // Simple ripple effect for list items
+        document.querySelectorAll('.glass-card a').forEach(item => {
+            item.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const ripple = document.createElement('div');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '100px';
+                ripple.style.height = '100px';
+                ripple.style.background = 'rgba(0, 0, 0, 0.05)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.style.transition = 'transform 0.5s ease-out, opacity 0.5s ease-out';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                requestAnimationFrame(() => {
+                    ripple.style.transform = 'translate(-50%, -50%) scale(4)';
+                    ripple.style.opacity = '0';
+                });
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 500);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu untuk Dapurmu - DapurLens AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f7f9ff",
+                      "surface-bright": "#f7f9ff",
+                      "secondary-fixed-dim": "#ffb873",
+                      "background": "#f7f9ff",
+                      "surface-container": "#e4effd",
+                      "on-secondary-fixed": "#2d1600",
+                      "primary-fixed": "#a4f3ca",
+                      "primary-fixed-dim": "#88d6af",
+                      "outline-variant": "#bec9c1",
+                      "on-tertiary-fixed-variant": "#00522c",
+                      "tertiary-fixed": "#70fda7",
+                      "on-primary-fixed-variant": "#005236",
+                      "on-primary-fixed": "#002113",
+                      "tertiary-container": "#008048",
+                      "on-background": "#121d26",
+                      "on-primary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#ffdcbf",
+                      "primary": "#096444",
+                      "on-tertiary-container": "#d0ffda",
+                      "surface-variant": "#d9e3f1",
+                      "secondary": "#8c5000",
+                      "on-error-container": "#93000a",
+                      "outline": "#6f7a72",
+                      "tertiary": "#006437",
+                      "surface-tint": "#176b4b",
+                      "primary-container": "#2e7d5b",
+                      "surface-container-low": "#edf4ff",
+                      "inverse-primary": "#88d6af",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#3f4943",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#00210e",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#d0ffe3",
+                      "inverse-on-surface": "#e8f2ff",
+                      "secondary-container": "#fda548",
+                      "surface-dim": "#d1dbe8",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#d9e3f1",
+                      "surface-container-high": "#dfe9f7",
+                      "on-secondary-fixed-variant": "#6a3b00",
+                      "inverse-surface": "#27313c",
+                      "on-secondary-container": "#6e3d00",
+                      "tertiary-fixed-dim": "#51df8e",
+                      "on-surface": "#121d26",
+                      "surface-container-lowest": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "lg": "24px",
+                      "container-margin": "20px",
+                      "md": "16px",
+                      "gutter": "16px",
+                      "xl": "32px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-caps": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "interactive-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "interactive-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #096444;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #096444;
+        }
+        .toggle-checkbox:checked + .toggle-label::before {
+            transform: translateX(100%);
+            background-color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen pb-[100px] flex flex-col md:flex-row font-body-md">
+<!-- Desktop Sidebar (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col w-64 bg-surface-container-lowest shadow-md h-screen fixed left-0 top-0 z-40 p-4 border-r border-outline-variant/30">
+<div class="font-headline-lg text-headline-lg font-bold text-primary mb-8 mt-2 px-2">DapurLens AI</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-variant transition-colors text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-interactive-lg text-interactive-lg">Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-variant transition-colors text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="font-interactive-lg text-interactive-lg">Inventaris</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-variant transition-colors text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">photo_camera</span>
+<span class="font-interactive-lg text-interactive-lg">Scan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-container text-on-primary-container transition-colors font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-interactive-lg text-interactive-lg">Menu</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-variant transition-colors text-on-surface-variant" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-interactive-lg text-interactive-lg">Profil</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 w-full md:pl-64 flex flex-col min-h-screen">
+<!-- TopAppBar (Mobile Only - Simplified Desktop header below) -->
+<header class="md:hidden flex justify-between items-center w-full px-container-margin h-16 bg-surface dark:bg-surface sticky top-0 z-30">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">DapurLens AI</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<!-- Desktop Header Area (Visual balance) -->
+<div class="hidden md:flex justify-between items-center px-8 py-6 w-full max-w-7xl mx-auto">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">Menu untuk Dapurmu</h1>
+<p class="text-on-surface-variant font-body-md mt-1">Rekomendasi masakan berdasarkan bahan yang kamu miliki.</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant active:scale-95 transition-transform bg-surface-container shadow-sm">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+<div class="flex-1 w-full max-w-7xl mx-auto px-container-margin md:px-8 py-4 md:py-0">
+<h2 class="md:hidden font-headline-lg-mobile text-headline-lg-mobile mb-4">Menu untuk Dapurmu</h2>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto no-scrollbar gap-2 mb-6 pb-2">
+<button class="flex-shrink-0 px-4 py-2 rounded-full border-none bg-primary text-on-primary font-interactive-lg text-body-md shadow-sm active:scale-95 transition-transform">
+                    Paling Prioritas
+                </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-interactive-lg text-body-md hover:bg-surface-container active:scale-95 transition-transform">
+                    Paling Hemat
+                </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-interactive-lg text-body-md hover:bg-surface-container active:scale-95 transition-transform">
+                    Masak Cepat
+                </button>
+<button class="flex-shrink-0 px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-interactive-lg text-body-md hover:bg-surface-container active:scale-95 transition-transform">
+                    Sehat
+                </button>
+</div>
+<!-- Mode Selamatkan Dulu Section -->
+<div class="bg-gradient-to-br from-error-container/40 to-surface-container rounded-xl p-5 mb-8 shadow-sm flex justify-between items-center border border-error-container/50">
+<div class="pr-4">
+<h3 class="font-interactive-lg text-interactive-lg text-on-background flex items-center gap-2">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+                        Mode Selamatkan Dulu
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Gunakan bahan yang paling berisiko terbuang.</p>
+</div>
+<!-- Toggle Switch -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in flex-shrink-0">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 top-0 bottom-0 m-auto translate-x-6 checked:border-primary border-outline-variant transition-transform duration-300" id="mode-selamatkan" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-primary cursor-pointer transition-colors duration-300 relative before:content-[''] before:absolute before:bg-white before:w-6 before:h-6 before:rounded-full before:shadow-sm before:transition-transform before:duration-300 before:translate-x-0" for="mode-selamatkan"></label>
+</div>
+</div>
+<!-- Recipe Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md md:gap-lg">
+<!-- Card 1: Tumis Bayam Tahu -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-outline-variant/20 overflow-hidden flex flex-col active:scale-[0.98] transition-transform cursor-pointer group">
+<div class="relative h-48 w-full bg-surface-container">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A delicious overhead view of Stir-fried Spinach with Tofu (Tumis Bayam Tahu) served on a rustic ceramic plate. The vibrant green spinach leaves glisten with a light savory sauce, complemented by golden-brown cubes of fried tofu. Soft, natural daylight illuminates the dish, creating a warm, appetizing, and healthy modern culinary aesthetic suitable for a food app. The background is a clean, slightly textured wooden kitchen counter." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBL8iXLON99QlrVu_fKbK04URfAWefXwFQSzp-8lbxmGOr-6-0_hVPHdhDt5v7RI24c5daNOpXVAo7Lylf-vIsk0LCT_YQfLaRXusshP3YWvIyQpt4-VWvOEbbaYSDWVqjoeqnGMS4FpXmb4xBJqUEsW2OQYrC-lsE1vXCcNVKExGrP1TKG4fwb-pj7ZrkjxMw9AR2APj-JeKRM836TESkzKrgtE3_D3fipBIKaa_TR3026aQR4Lw7C')"></div>
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-caps text-label-caps text-primary">DapurScore: 92</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<h3 class="font-headline-md text-interactive-lg mb-2 text-on-background">Tumis Bayam Tahu</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-variant text-on-surface-variant font-label-caps text-[11px]">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 20 mnt
+                            </span>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-secondary-container/30 text-on-secondary-container font-label-caps text-[11px]">
+<span class="material-symbols-outlined text-[14px]">shopping_cart</span> +Rp6.000
+                            </span>
+</div>
+<div class="mt-auto">
+<div class="flex justify-between items-end mb-1">
+<span class="font-body-md text-xs text-on-surface-variant">Bahan tersedia</span>
+<span class="font-interactive-lg text-sm text-primary">90%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 90%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Telur Tomat -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-outline-variant/20 overflow-hidden flex flex-col active:scale-[0.98] transition-transform cursor-pointer group">
+<div class="relative h-48 w-full bg-surface-container">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A mouth-watering close-up of Chinese-style Tomato and Egg stir-fry (Telur Tomat) in a modern dark bowl. The bright red tomatoes are soft and juicy, folded perfectly with fluffy, bright yellow scrambled eggs. The dish is garnished with fresh chopped scallions. The lighting is bright and inviting, highlighting the contrasting colors against a minimalist, clean white kitchen surface, portraying a quick, healthy, home-cooked meal." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBPhd5Lzm08tF_ARQVE7JS-JNIy7dtnOF_cK4qlg0XaQ5Hmbo7AIA5T1K-jfMMCvHqbtA0jrKT8wTc4FB8ZurpcVcW__5EsDD-Fpmca0gJp4ULcsi9U6T0ZZowncu8Yvbf93o9V3jBNMvlvQ8IbSvcRXDN1teEJcsqg-tAATDUfwvgtFsN4hatDd1m3m7Evgbu4t2IPnxETw9frcHM2rDeJJIwbUMMIz00YzvKKggOP9P3veJTV7XS3')"></div>
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm border border-primary/20">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-caps text-label-caps text-primary">DapurScore: 86</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<h3 class="font-headline-md text-interactive-lg mb-2 text-on-background">Telur Tomat</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-variant text-on-surface-variant font-label-caps text-[11px]">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 15 mnt
+                            </span>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-secondary-container/30 text-on-secondary-container font-label-caps text-[11px]">
+<span class="material-symbols-outlined text-[14px]">shopping_cart</span> +Rp3.000
+                            </span>
+</div>
+<div class="mt-auto">
+<div class="flex justify-between items-end mb-1">
+<span class="font-body-md text-xs text-on-surface-variant">Bahan tersedia</span>
+<span class="font-interactive-lg text-sm text-tertiary-container">100%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-tertiary-container h-1.5 rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Sup Sayur Sederhana -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-outline-variant/20 overflow-hidden flex flex-col active:scale-[0.98] transition-transform cursor-pointer group">
+<div class="relative h-48 w-full bg-surface-container">
+<div class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-500" data-alt="A comforting bowl of simple Indonesian vegetable soup (Sup Sayur Sederhana) in a pristine white ceramic bowl. Clear, savory broth surrounds vibrant orange carrot slices, tender green beans, and delicate pieces of cabbage, speckled with fried shallots and celery leaves. The setting is cozy and warm, with soft, diffused light creating a homely, nourishing atmosphere, perfect for a modern recipe application." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAQzFtqPV6o7bWJrwq-M0PVwV6GAgwQJvJ5bdK-RsCqJsLstT6kA6iQX8oZdvf2BEiwxXPBSJVVGDM3eoLVWW5DtW6qPIUXEhSlXAsEQ5SC_AM97ixeBujQ03scvrsk4jEFiVBMXs3uN6QDqywyDQVpQ89HxnGqkCbrSAuV4H6Nfahai04aAKDw5yZjzTt2Yu8M3qjghy0TKAhAS9GkdweM6nDzb4EDAFbYriLecl-ktqZ_mt89AnYA')"></div>
+<div class="absolute top-3 right-3 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="font-label-caps text-label-caps text-on-surface-variant">DapurScore: 79</span>
+</div>
+</div>
+<div class="p-4 flex-1 flex flex-col">
+<h3 class="font-headline-md text-interactive-lg mb-2 text-on-background">Sup Sayur Sederhana</h3>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-variant text-on-surface-variant font-label-caps text-[11px]">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 30 mnt
+                            </span>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-secondary-container/30 text-on-secondary-container font-label-caps text-[11px]">
+<span class="material-symbols-outlined text-[14px]">shopping_cart</span> +Rp12.000
+                            </span>
+</div>
+<div class="mt-auto">
+<div class="flex justify-between items-end mb-1">
+<span class="font-body-md text-xs text-on-surface-variant">Bahan tersedia</span>
+<span class="font-interactive-lg text-sm text-secondary">75%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-8"></div> <!-- Spacer for scrolling -->
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-[80px] bg-surface-container-lowest shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.04)] rounded-t-xl pb-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-caps text-label-caps">Beranda</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="font-label-caps text-label-caps">Inventaris</span>
+</a>
+<!-- Center Scan Action -->
+<a class="flex flex-col items-center justify-center -mt-6 flex-1" href="#">
+<div class="w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(253,165,72,0.4)] border-4 border-surface-container-lowest z-10 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 0;">photo_camera</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-1">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold hover:opacity-80 flex-1 py-2 scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+<span class="font-label-caps text-label-caps">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-label-caps text-label-caps">Profil</span>
+</a>
+</nav>
+<script>
+        // Simple JS for toggle interaction (visual only)
+        document.getElementById('mode-selamatkan').addEventListener('change', function(e) {
+            const label = this.nextElementSibling;
+            if(this.checked) {
+                label.classList.add('bg-primary');
+                label.classList.remove('bg-surface-variant');
+            } else {
+                label.classList.remove('bg-primary');
+                label.classList.add('bg-surface-variant');
+            }
+        });
+        
+        // Initial state
+        if(!document.getElementById('mode-selamatkan').checked) {
+            const label = document.getElementById('mode-selamatkan').nextElementSibling;
+            label.classList.remove('bg-primary');
+            label.classList.add('bg-surface-variant');
+        }
+    </script>
+</body></html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventaris Dapur - DapurLens AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface": "#f7f9ff",
+                  "surface-bright": "#f7f9ff",
+                  "secondary-fixed-dim": "#ffb873",
+                  "background": "#f7f9ff",
+                  "surface-container": "#e4effd",
+                  "on-secondary-fixed": "#2d1600",
+                  "primary-fixed": "#a4f3ca",
+                  "primary-fixed-dim": "#88d6af",
+                  "outline-variant": "#bec9c1",
+                  "on-tertiary-fixed-variant": "#00522c",
+                  "tertiary-fixed": "#70fda7",
+                  "on-primary-fixed-variant": "#005236",
+                  "on-primary-fixed": "#002113",
+                  "tertiary-container": "#008048",
+                  "on-background": "#121d26",
+                  "on-primary": "#ffffff",
+                  "on-secondary": "#ffffff",
+                  "secondary-fixed": "#ffdcbf",
+                  "primary": "#096444",
+                  "on-tertiary-container": "#d0ffda",
+                  "surface-variant": "#d9e3f1",
+                  "secondary": "#8c5000",
+                  "on-error-container": "#93000a",
+                  "outline": "#6f7a72",
+                  "tertiary": "#006437",
+                  "surface-tint": "#176b4b",
+                  "primary-container": "#2e7d5b",
+                  "surface-container-low": "#edf4ff",
+                  "inverse-primary": "#88d6af",
+                  "on-tertiary": "#ffffff",
+                  "on-surface-variant": "#3f4943",
+                  "error-container": "#ffdad6",
+                  "on-tertiary-fixed": "#00210e",
+                  "error": "#ba1a1a",
+                  "on-primary-container": "#d0ffe3",
+                  "inverse-on-surface": "#e8f2ff",
+                  "secondary-container": "#fda548",
+                  "surface-dim": "#d1dbe8",
+                  "on-error": "#ffffff",
+                  "surface-container-highest": "#d9e3f1",
+                  "surface-container-high": "#dfe9f7",
+                  "on-secondary-fixed-variant": "#6a3b00",
+                  "inverse-surface": "#27313c",
+                  "on-secondary-container": "#6e3d00",
+                  "tertiary-fixed-dim": "#51df8e",
+                  "on-surface": "#121d26",
+                  "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "xs": "4px",
+                  "sm": "12px",
+                  "base": "8px",
+                  "lg": "24px",
+                  "container-margin": "20px",
+                  "md": "16px",
+                  "gutter": "16px",
+                  "xl": "32px"
+          },
+          "fontFamily": {
+                  "body-md": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "headline-lg": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "body-lg": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "headline-lg-mobile": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "label-caps": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "interactive-lg": [
+                          "Plus Jakarta Sans"
+                  ],
+                  "headline-md": [
+                          "Plus Jakarta Sans"
+                  ]
+          },
+          "fontSize": {
+                  "body-md": [
+                          "14px",
+                          {
+                                  "lineHeight": "20px",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "headline-lg": [
+                          "32px",
+                          {
+                                  "lineHeight": "40px",
+                                  "letterSpacing": "-0.02em",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "body-lg": [
+                          "16px",
+                          {
+                                  "lineHeight": "24px",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "headline-lg-mobile": [
+                          "24px",
+                          {
+                                  "lineHeight": "32px",
+                                  "letterSpacing": "-0.01em",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "label-caps": [
+                          "12px",
+                          {
+                                  "lineHeight": "16px",
+                                  "letterSpacing": "0.05em",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "interactive-lg": [
+                          "16px",
+                          {
+                                  "lineHeight": "24px",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "headline-md": [
+                          "20px",
+                          {
+                                  "lineHeight": "28px",
+                                  "fontWeight": "600"
+                          }
+                  ]
+          }
+  },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #f7f9ff; /* surface */
+    }
+    /* Hide scrollbar for clean horizontal scrolling */
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-md bg-surface pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center w-full px-container-margin h-16 docked full-width top-0 sticky z-40 bg-surface/90 backdrop-blur-md">
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant/20 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Inventaris Dapur</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-variant dark:hover:bg-surface-variant/20 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="px-container-margin pt-sm pb-xl max-w-md mx-auto md:max-w-4xl">
+<!-- Search Bar -->
+<div class="relative mb-lg">
+<div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+</div>
+<input class="w-full pl-xl pr-sm h-12 bg-surface-container-low border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all shadow-sm outline-none text-on-surface font-body-lg placeholder-on-surface-variant/70" placeholder="Cari bahan..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto hide-scrollbar gap-sm mb-lg pb-1">
+<button class="shrink-0 h-10 px-md rounded-full bg-primary text-on-primary font-interactive-lg text-interactive-lg shadow-sm whitespace-nowrap">Semua</button>
+<button class="shrink-0 h-10 px-md rounded-full bg-surface-container border border-outline-variant text-on-surface font-body-md text-body-md hover:bg-surface-variant transition-colors whitespace-nowrap">Segera Digunakan</button>
+<button class="shrink-0 h-10 px-md rounded-full bg-surface-container border border-outline-variant text-on-surface font-body-md text-body-md hover:bg-surface-variant transition-colors whitespace-nowrap">Kulkas</button>
+<button class="shrink-0 h-10 px-md rounded-full bg-surface-container border border-outline-variant text-on-surface font-body-md text-body-md hover:bg-surface-variant transition-colors whitespace-nowrap">Freezer</button>
+<button class="shrink-0 h-10 px-md rounded-full bg-surface-container border border-outline-variant text-on-surface font-body-md text-body-md hover:bg-surface-variant transition-colors whitespace-nowrap">Pantry</button>
+</div>
+<!-- Summary Stats (Bento Grid Style) -->
+<div class="grid grid-cols-3 gap-sm mb-xl">
+<div class="bg-surface-container-low rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.03)] border border-surface-variant flex flex-col justify-center items-center text-center">
+<span class="font-headline-md text-headline-md text-primary mb-1">24</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Total</span>
+</div>
+<div class="bg-error-container/30 rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.03)] border border-error-container flex flex-col justify-center items-center text-center">
+<span class="font-headline-md text-headline-md text-error mb-1">3</span>
+<span class="font-label-caps text-label-caps text-error">Segera</span>
+</div>
+<div class="bg-secondary-container/30 rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.03)] border border-secondary-container flex flex-col justify-center items-center text-center">
+<span class="font-headline-md text-headline-md text-secondary mb-1">5</span>
+<span class="font-label-caps text-label-caps text-secondary">Hampir Habis</span>
+</div>
+</div>
+<!-- Group: Gunakan Hari Ini -->
+<div class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+        Gunakan Hari Ini
+      </h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Ingredient Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col relative overflow-hidden">
+<div class="absolute top-2 right-2 z-10">
+<span class="bg-error-container text-error px-2 py-1 rounded-full font-label-caps text-label-caps">1 Hr</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-sm overflow-hidden relative">
+<img class="object-cover w-full h-full opacity-90" data-alt="A stylized, flat-organic illustration of fresh green spinach leaves in a bunch, set against a soft, light green circular background. The style is modern, approachable, and uses soft shadows with a light mode color palette of fresh greens and off-whites, creating a clean culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrELlbOqlh3Esf8JLddQNTLsI606jhlkMIA_PYOIn4Davhqa-t6g5kJyb_Ce19x9aTmnWVoI4kr3wjg_eYUOGrG1pJMechRdrIX0tnKld3efYUlzjyK3ore0PYDd3I1RyIZVmFDySvZYJQX24ZHPYX8CYdH-pe3rLZgmz6fVdqTBFEHnGlfBMbq9lN0szAwod65wSTnW8x6mHl_zKWCAoW0VgF4Qi14sCUXfhuHN_ishpE50PHXuW7"/>
+</div>
+<h3 class="font-interactive-lg text-interactive-lg text-on-background mb-1 truncate">Bayam</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">1 ikat</p>
+</div>
+<!-- Ingredient Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col relative overflow-hidden">
+<div class="absolute top-2 right-2 z-10">
+<span class="bg-error-container text-error px-2 py-1 rounded-full font-label-caps text-label-caps">Hari ini</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-sm overflow-hidden relative">
+<img class="object-cover w-full h-full opacity-90" data-alt="A stylized, flat-organic illustration of four square pieces of firm white tofu, set against a soft, pale yellow circular background. The style is modern, approachable, and uses soft shadows with a light mode color palette of off-whites and pale yellows, creating a clean culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBOYtR_Eb7XsAQoY-kagM-UVJFeL8rF_Z7aeTvee39ialYGWFd_iQvOH4UyBrhBZYdHd-1_ZR08ZWSd3X57nkjXRNOmHxm99V1NgWkffks0MCvgEnFRzh6_bh_r_t7q0HyH_x-SQvZpTgbj_fc0kHzSlI8Rfb52MzGEono_WQl6mKPbVC1ZR9LJBORTUl5V3kMenjGw71fdBu5zn2lQY5g3NBSBI9CnMcHhbCEjGIZMQHh7kslz6oZ"/>
+</div>
+<h3 class="font-interactive-lg text-interactive-lg text-on-background mb-1 truncate">Tahu</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">4 potong</p>
+</div>
+</div>
+</div>
+<!-- Group: Masih Aman -->
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle">check_circle</span>
+        Masih Aman
+      </h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Ingredient Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col relative overflow-hidden">
+<div class="absolute top-2 right-2 z-10">
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-full font-label-caps text-label-caps">7 Hr</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-sm overflow-hidden relative">
+<img class="object-cover w-full h-full opacity-90" data-alt="A stylized, flat-organic illustration of six brown chicken eggs, set against a soft, pale brown circular background. The style is modern, approachable, and uses soft shadows with a light mode color palette of earthy browns and off-whites, creating a clean culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQtvmg4Hxh-gnbRwFJW2pKB3kCwcQBLCgqLXHP1X8NkiHxRExeJR7ZKYWmnvEaPPA8pmv-gaHAOyLuJmoXY-Nlf1jrAwHP1jwSb6e1wMABBaaezljgwC08pjP5cMgRNz9Z8QB9JbKL9Ll_rmBKd2ZIN8WWPjhEbOOZAIjz5hsiJDQyPSzcsx2ZB6VwHnSsMuyXmcfpJMMOz6_lOc6qqzEbtdcOGPtU-uWIAdopC5Ci33mQ9_gS9lMo"/>
+</div>
+<h3 class="font-interactive-lg text-interactive-lg text-on-background mb-1 truncate">Telur</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">6 butir</p>
+</div>
+<!-- Ingredient Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col relative overflow-hidden">
+<div class="absolute top-2 right-2 z-10">
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-full font-label-caps text-label-caps">5 Hr</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-sm overflow-hidden relative">
+<img class="object-cover w-full h-full opacity-90" data-alt="A stylized, flat-organic illustration of four vibrant orange carrots with green tops, set against a soft, pale orange circular background. The style is modern, approachable, and uses soft shadows with a light mode color palette of warm oranges and fresh greens, creating a clean culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCccOow89XubgrKPuQKJahGdOtFL8tn3u-PZlo7V4JolAFEAWqkJNOtM3GByH9HG4iiad1LjzjnFQUrEzlWSvkKsiElDbWmUmZ_zhhYSJBTpPUPFTu-7QzlGA2XvKZcn7RuMPA-Y6OyVcMDXFnVrk6oJgQo20kt3gGqo-Q1_j0whnU8MLNcng3E8dvOVxfZIcQiXBbfAOM0g2Yd6trGa38GWz4YGkzcVdL_Icb1TabTVsYYm1HEr8UC"/>
+</div>
+<h3 class="font-interactive-lg text-interactive-lg text-on-background mb-1 truncate">Wortel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">4 buah</p>
+</div>
+<!-- Ingredient Card 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col relative overflow-hidden">
+<div class="absolute top-2 right-2 z-10">
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-full font-label-caps text-label-caps">4 Hr</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-sm overflow-hidden relative">
+<img class="object-cover w-full h-full opacity-90" data-alt="A stylized, flat-organic illustration of raw chicken breast meat, set against a soft, pale pink circular background. The style is modern, approachable, and uses soft shadows with a light mode color palette of soft pinks and off-whites, creating a clean culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiEFRhrz_8siJQ8DEGF9F0Pr_h5wvoZPnUiq6ShBhAixpJ9M5UQRoG8qjSnfSvsq8hzmp0Rhrgbogl96F8lRSn-lOcC3qMpnOQ9q8I2TpTZ-pguBIvVZKU8t-aQPp1DdJA0H-BmusTX5VtUULbsgMgqeea4kmHiVtjWRZhkV6JptIpowQMkVLniC33giA7vq0dJHsQ-QN2o_sJo821QyK1_Yo9bJ_A7hhv8SqjstSD4-6No7PZaoi6"/>
+</div>
+<h3 class="font-interactive-lg text-interactive-lg text-on-background mb-1 truncate">Ayam</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">500g</p>
+</div>
+<!-- Ingredient Card 6 -->
+<div class="bg-surface-container-lowest rounded-xl p-sm shadow-[0_4px_12px_rgba(0,0,0,0.04)] border border-surface-variant flex flex-col relative overflow-hidden">
+<div class="absolute top-2 right-2 z-10">
+<span class="bg-primary-container text-on-primary-container px-2 py-1 rounded-full font-label-caps text-label-caps">30+ Hr</span>
+</div>
+<div class="aspect-square bg-surface-container rounded-lg mb-sm overflow-hidden relative">
+<img class="object-cover w-full h-full opacity-90" data-alt="A stylized, flat-organic illustration of a small burlap sack overflowing with white rice grains, set against a soft, beige circular background. The style is modern, approachable, and uses soft shadows with a light mode color palette of earthy beiges and pure whites, creating a clean culinary aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD8IocOa0wvEEqEbAQ64Ly-FXODb5Ci7wFeeWyGDWUPt35u11oNFcnVJp2vC-0bENukxGWn3n8OuqGz234g523bQJjt5rVwVnrse3r_yBNRfuAje-yVx61lSUECGA_AemM4_ZpLUcJvA24JKfMSMiglogAvcOBXmcOMF5YSKhIzzXp5eSpqM3NxGvsx8LPQtSixe-AyhyqSo8-D9V71p_DolKPOa8nsXya92lOM1opGZRo3c6CCq-S"/>
+</div>
+<h3 class="font-interactive-lg text-interactive-lg text-on-background mb-1 truncate">Beras</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">3kg</p>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-[100px] right-container-margin md:right-[calc(50vw-224px)] md:bottom-[100px] h-14 w-14 bg-primary text-on-primary rounded-full shadow-[0_8px_16px_rgba(0,0,0,0.08)] flex items-center justify-center hover:bg-surface-tint transition-all active:scale-95 z-40">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-[80px] bg-surface-container-lowest shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.04)] rounded-t-xl md:hidden">
+<!-- Item 1: Beranda -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 w-16 h-16 group" href="#">
+<span class="material-symbols-outlined mb-1 group-active:scale-90 transition-transform" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Beranda</span>
+</a>
+<!-- Item 2: Inventaris (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold hover:opacity-80 w-16 h-16 group scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1 group-active:scale-90 transition-transform" data-icon="inventory_2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-caps text-label-caps">Inventaris</span>
+</a>
+<!-- Item 3: Scan (Center prominent button) -->
+<div class="relative -top-5">
+<a class="flex items-center justify-center w-16 h-16 bg-secondary text-on-secondary rounded-full shadow-[0_8px_16px_rgba(0,0,0,0.08)] hover:opacity-90 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-3xl" data-icon="photo_camera">photo_camera</span>
+</a>
+<span class="absolute -bottom-5 w-full text-center font-label-caps text-label-caps text-on-surface-variant block">Scan</span>
+</div>
+<!-- Item 4: Menu -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 w-16 h-16 group" href="#">
+<span class="material-symbols-outlined mb-1 group-active:scale-90 transition-transform" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-caps text-label-caps">Menu</span>
+</a>
+<!-- Item 5: Profil -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:opacity-80 w-16 h-16 group" href="#">
+<span class="material-symbols-outlined mb-1 group-active:scale-90 transition-transform" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profil</span>
+</a>
+</nav>
+</body></html>

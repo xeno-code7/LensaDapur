@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DapurLens AI - Onboarding 1</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f7f9ff",
+                    "surface-bright": "#f7f9ff",
+                    "secondary-fixed-dim": "#ffb873",
+                    "background": "#f7f9ff",
+                    "surface-container": "#e4effd",
+                    "on-secondary-fixed": "#2d1600",
+                    "primary-fixed": "#a4f3ca",
+                    "primary-fixed-dim": "#88d6af",
+                    "outline-variant": "#bec9c1",
+                    "on-tertiary-fixed-variant": "#00522c",
+                    "tertiary-fixed": "#70fda7",
+                    "on-primary-fixed-variant": "#005236",
+                    "on-primary-fixed": "#002113",
+                    "tertiary-container": "#008048",
+                    "on-background": "#121d26",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#ffdcbf",
+                    "primary": "#096444",
+                    "on-tertiary-container": "#d0ffda",
+                    "surface-variant": "#d9e3f1",
+                    "secondary": "#8c5000",
+                    "on-error-container": "#93000a",
+                    "outline": "#6f7a72",
+                    "tertiary": "#006437",
+                    "surface-tint": "#176b4b",
+                    "primary-container": "#2e7d5b",
+                    "surface-container-low": "#edf4ff",
+                    "inverse-primary": "#88d6af",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#3f4943",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#00210e",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#d0ffe3",
+                    "inverse-on-surface": "#e8f2ff",
+                    "secondary-container": "#fda548",
+                    "surface-dim": "#d1dbe8",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#d9e3f1",
+                    "surface-container-high": "#dfe9f7",
+                    "on-secondary-fixed-variant": "#6a3b00",
+                    "inverse-surface": "#27313c",
+                    "on-secondary-container": "#6e3d00",
+                    "tertiary-fixed-dim": "#51df8e",
+                    "on-surface": "#121d26",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "md": "16px",
+                    "gutter": "16px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "body-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-lg-mobile": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "label-caps": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "interactive-lg": [
+                            "Plus Jakarta Sans"
+                    ],
+                    "headline-md": [
+                            "Plus Jakarta Sans"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "interactive-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center font-body-md">
+<!-- Mobile Container (Max width for web) -->
+<main class="w-full max-w-md bg-surface-bright min-h-[884px] md:min-h-[850px] md:h-screen md:rounded-3xl md:shadow-2xl overflow-hidden flex flex-col relative">
+<!-- Top: Illustration Area -->
+<div class="flex-1 w-full bg-surface-container flex flex-col items-center justify-end relative pb-lg overflow-hidden shrink-0 min-h-[397px]">
+<!-- Abstract decorative elements -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container opacity-20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+<div class="absolute bottom-1/4 left-0 w-48 h-48 bg-secondary-container opacity-30 rounded-full blur-2xl translate-y-1/2 -translate-x-1/2"></div>
+<!-- Illustration Image Placeholder -->
+<div class="relative w-full max-w-[320px] aspect-square z-10 px-container-margin">
+<img class="w-full h-full object-contain rounded-2xl drop-shadow-md" data-alt="A clean, flat-organic illustration in modern UI style. A person holding a smartphone, taking a picture of an open refrigerator filled with neatly organized fresh vegetables, fruits, and food containers. Soft light-mode colors, fresh greens, warm oranges, soft whites. Professional, calm, and approachable vibe, suitable for a smart kitchen management app. Simple shapes, minimal gradients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBPnnHPYC2kolKjAz89dJH5bJ8iD0sJmo4tBLX84dfMfAzv7stYqyPbd40WI_m21H6T6lRPeMhI1PcbKuSxh9qz1Cj6NkWOC2Ip5JNX9sTIKYU1gHGAmXzs2Hr1mi7zjJqM5QgHe2qSs8oyln0z8SfH3yMYTSvH_0mUOpBArtB7u-yC06hHmIftVJabkbAv2oVQDqBCNe1UDWBVxJyd9mh0PZWV7av4DMRkRL2rPId_V8AHc1fL7B2"/>
+</div>
+<!-- Skip Button (Floating Top Right) -->
+<div class="absolute top-safe right-container-margin mt-lg z-20">
+<button class="font-interactive-lg text-interactive-lg text-on-surface-variant px-md py-sm rounded-full hover:bg-surface-variant transition-colors">
+                    Lewati
+                </button>
+</div>
+</div>
+<!-- Bottom: Content Area (Bento-style card) -->
+<div class="bg-surface-bright w-full rounded-t-3xl -mt-6 z-20 flex-shrink-0 shadow-[0_-8px_16px_-4px_rgba(0,0,0,0.05)] flex flex-col">
+<div class="px-container-margin pt-xl pb-lg flex flex-col h-full">
+<!-- Text Content -->
+<div class="text-center mb-xl">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-md md:font-headline-lg md:text-headline-lg">
+                        Kenali Isi Dapurmu
+                    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-[280px] mx-auto">
+                        Foto isi kulkas atau bahan makanan. DapurLens akan membantu mengenali dan mencatatnya.
+                    </p>
+</div>
+<!-- Spacer to push bottom controls down -->
+<div class="flex-grow"></div>
+<!-- Controls: Step Indicator & Buttons -->
+<div class="flex flex-col gap-lg mt-auto pb-safe md:pb-lg">
+<!-- Step Indicator (Bento style segmented pill) -->
+<div class="flex justify-center gap-2 mb-md">
+<div class="h-2 w-8 rounded-full bg-primary transition-all duration-300"></div>
+<div class="h-2 w-2 rounded-full bg-surface-variant transition-all duration-300"></div>
+<div class="h-2 w-2 rounded-full bg-surface-variant transition-all duration-300"></div>
+</div>
+<!-- Primary Action -->
+<button class="w-full h-[56px] bg-primary text-on-primary font-interactive-lg text-interactive-lg rounded-xl flex items-center justify-center gap-sm shadow-md hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95">
+                        Lanjut
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DapurLens AI - Splash Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9ff",
+                        "surface-bright": "#f7f9ff",
+                        "secondary-fixed-dim": "#ffb873",
+                        "background": "#f7f9ff",
+                        "surface-container": "#e4effd",
+                        "on-secondary-fixed": "#2d1600",
+                        "primary-fixed": "#a4f3ca",
+                        "primary-fixed-dim": "#88d6af",
+                        "outline-variant": "#bec9c1",
+                        "on-tertiary-fixed-variant": "#00522c",
+                        "tertiary-fixed": "#70fda7",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#002113",
+                        "tertiary-container": "#008048",
+                        "on-background": "#121d26",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdcbf",
+                        "primary": "#096444",
+                        "on-tertiary-container": "#d0ffda",
+                        "surface-variant": "#d9e3f1",
+                        "secondary": "#8c5000",
+                        "on-error-container": "#93000a",
+                        "outline": "#6f7a72",
+                        "tertiary": "#006437",
+                        "surface-tint": "#176b4b",
+                        "primary-container": "#2e7d5b",
+                        "surface-container-low": "#edf4ff",
+                        "inverse-primary": "#88d6af",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#3f4943",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#00210e",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#d0ffe3",
+                        "inverse-on-surface": "#e8f2ff",
+                        "secondary-container": "#fda548",
+                        "surface-dim": "#d1dbe8",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d9e3f1",
+                        "surface-container-high": "#dfe9f7",
+                        "on-secondary-fixed-variant": "#6a3b00",
+                        "inverse-surface": "#27313c",
+                        "on-secondary-container": "#6e3d00",
+                        "tertiary-fixed-dim": "#51df8e",
+                        "on-surface": "#121d26",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "lg": "24px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "interactive-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "interactive-lg": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .loading-pulse {
+            animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.95); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#F8FAF7] text-on-background min-h-screen flex flex-col items-center justify-center relative overflow-hidden font-body-md">
+<!-- Center Content -->
+<main class="flex flex-col items-center justify-center flex-1 w-full px-container-margin z-10 relative mt-[-10vh]">
+<!-- Logo Container -->
+<div class="relative w-32 h-32 mb-6 loading-pulse flex items-center justify-center">
+<!-- Abstract Camera Lens / Plate Representation -->
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-xl animate-pulse"></div>
+<div class="relative w-24 h-24 bg-surface rounded-full shadow-[0_8px_16px_-4px_rgba(9,100,68,0.1)] border border-primary/20 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-[48px] text-primary absolute z-10" style="font-variation-settings: 'FILL' 0, 'wght' 200;">
+                    camera
+                </span>
+<div class="w-16 h-16 border-2 border-primary-container rounded-full absolute opacity-20"></div>
+<div class="w-12 h-12 border border-secondary rounded-full absolute opacity-30"></div>
+</div>
+</div>
+<!-- Typography -->
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary text-center mb-2 tracking-tight">
+            DapurLens AI
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-center max-w-[280px] md:max-w-md">
+            Foto dapurmu. Masak yang paling perlu.
+        </p>
+</main>
+<!-- Bottom Content -->
+<div class="absolute bottom-0 left-0 w-full flex flex-col items-center justify-end pb-12 z-0">
+<!-- Loading Indicator -->
+<div class="flex items-center gap-2 mb-8 z-20">
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0s;"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.15s;"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.3s;"></div>
+</div>
+<!-- Soft Illustration Background -->
+<div class="w-full max-w-md h-48 relative opacity-80 pointer-events-none">
+<div class="absolute inset-0 bg-gradient-to-t from-[#F8FAF7] via-transparent to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-bottom opacity-60 mix-blend-multiply" data-alt="A soft, flat-organic style vector illustration of fresh kitchen ingredients like tomatoes, leafy greens, and a wooden cutting board arranged beautifully at the bottom edge. The colors are warm and earthy, featuring fresh greens, warm oranges, and soft creams, designed for a modern UI layout. The lighting is gentle and welcoming, evoking a clean, organized local market or domestic kitchen. Set against a pure white background to allow for blending." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDNKMWppYakUctlsx_uWmrCRjKDyhg5aNkfDJQDWhNi6XYijRDVg52V3enFFdmPlGxIgdjFGIGFiaub9LJlA9BHFDt03VTEN2mZ62nROqXfsSpvL9D0Qk_CwuwX0urz0Kja9iagby3Gk88lNoT9h0pyi1HAwleUQLQhHMoDeLMVGEUhZHOpoiDIT87Qvry5KoDgSI1tbmsoVIct8MJIJ3q_ws-4asJ2i1ix8VS_h-IO3fTsQpqdbVpf')"></div>
+</div>
+</div>
+</body></html>
