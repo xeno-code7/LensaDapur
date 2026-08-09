@@ -11,6 +11,7 @@ import '../services/shopping_service.dart';
 import '../services/auth_service.dart';
 import '../services/gemini_service.dart';
 import '../services/notification_service.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ChatMessage {
   final String text;
@@ -64,8 +65,21 @@ class AppProvider with ChangeNotifier {
   StreamSubscription<List<FoodItem>>? _inventorySubscription;
   StreamSubscription<List<ShoppingItem>>? _shoppingSubscription;
 
-  // Gemini API Key — set via Settings screen
-  String geminiApiKey = '';
+  // Gemini API Key — read from .env or set via Settings screen
+  String _customGeminiApiKey = '';
+
+  String get geminiApiKey {
+    try {
+      final envKey = dotenv.env['GEMINI_API_KEY'];
+      if (envKey != null && envKey.isNotEmpty) return envKey;
+    } catch (_) {}
+    return _customGeminiApiKey;
+  }
+
+  set geminiApiKey(String val) {
+    _customGeminiApiKey = val;
+    notifyListeners();
+  }
 
   // Inventory Items (Empty by default for new accounts, synced via Firestore)
   List<FoodItem> _inventory = [];
