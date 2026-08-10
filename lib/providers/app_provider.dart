@@ -81,6 +81,22 @@ class AppProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  // Clarifai API Key — read from .env or set via Settings screen
+  String _customClarifaiApiKey = '';
+
+  String get clarifaiApiKey {
+    try {
+      final envKey = dotenv.env['CLARIFAI_API_KEY'];
+      if (envKey != null && envKey.isNotEmpty) return envKey;
+    } catch (_) {}
+    return _customClarifaiApiKey;
+  }
+
+  set clarifaiApiKey(String val) {
+    _customClarifaiApiKey = val;
+    notifyListeners();
+  }
+
   // Inventory Items (Empty by default for new accounts, synced via Firestore)
   List<FoodItem> _inventory = [];
 
