@@ -161,7 +161,7 @@ class _ScanCameraScreenState extends State<ScanCameraScreen> with WidgetsBinding
       } catch (_) {}
     }
 
-    // Step 2: Try Google ML Kit (On-Device Vision)
+    // Step 2: Try Google ML Kit (On-Device Vision AI)
     if (detectedItems.isEmpty) {
       try {
         detectedItems = await MLKitFoodScanner.detectFoodFromImage(file);
@@ -174,64 +174,6 @@ class _ScanCameraScreenState extends State<ScanCameraScreen> with WidgetsBinding
         final geminiService = GeminiService(apiKey: provider.geminiApiKey);
         detectedItems = await geminiService.scanFoodImageWithVision(file);
       } catch (_) {}
-    }
-
-    // Step 4: Fallback to realistic mock items if no items detected / testing
-    if (detectedItems.isEmpty) {
-      await Future.delayed(const Duration(milliseconds: 800));
-      final timestamp = DateTime.now().millisecondsSinceEpoch;
-      detectedItems = [
-        FoodItem(
-          id: 'scan_mock_1_$timestamp',
-          name: 'Susu UHT Full Cream',
-          category: 'Susu & Olahan',
-          quantity: 2,
-          unit: 'liter',
-          expireDate: DateTime.now().add(const Duration(days: 3)),
-          location: StorageLocation.kulkas,
-          imageUrl: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=400&q=80',
-        ),
-        FoodItem(
-          id: 'scan_mock_2_$timestamp',
-          name: 'Dada Ayam Fillet',
-          category: 'Daging',
-          quantity: 1,
-          unit: 'kg',
-          expireDate: DateTime.now().add(const Duration(days: 14)),
-          location: StorageLocation.freezer,
-          imageUrl: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=400&q=80',
-        ),
-        FoodItem(
-          id: 'scan_mock_3_$timestamp',
-          name: 'Bayam Segar',
-          category: 'Sayur',
-          quantity: 2,
-          unit: 'ikat',
-          expireDate: DateTime.now().add(const Duration(days: 2)),
-          location: StorageLocation.kulkas,
-          imageUrl: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=400&q=80',
-        ),
-        FoodItem(
-          id: 'scan_mock_4_$timestamp',
-          name: 'Wortel Impor Segar',
-          category: 'Sayur',
-          quantity: 1,
-          unit: 'kg',
-          expireDate: DateTime.now().add(const Duration(days: 6)),
-          location: StorageLocation.kulkas,
-          imageUrl: 'https://images.unsplash.com/photo-1598170845058-12ef4a457c1a?auto=format&fit=crop&w=400&q=80',
-        ),
-        FoodItem(
-          id: 'scan_mock_5_$timestamp',
-          name: 'Tomat Merah Segar',
-          category: 'Sayur',
-          quantity: 5,
-          unit: 'pcs',
-          expireDate: DateTime.now().add(const Duration(days: 4)),
-          location: StorageLocation.kulkas,
-          imageUrl: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=80',
-        ),
-      ];
     }
 
     provider.scannedTempItems.addAll(detectedItems);
