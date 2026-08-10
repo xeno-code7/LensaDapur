@@ -25,14 +25,14 @@ class _ScanConfirmScreenState extends State<ScanConfirmScreen> {
       _editableItems.clear();
       for (var item in provider.scannedTempItems) {
         final suggestedLoc = AIStorageHelper.suggestLocation(item.name);
-        final suggestedExp = AIStorageHelper.suggestExpiryDays(item.name, suggestedLoc);
+        final suggestedExp = item.daysUntilExpiry > 0 ? item.daysUntilExpiry : AIStorageHelper.suggestExpiryDays(item.name, suggestedLoc);
         _editableItems.add(FoodItem(
           id: item.id,
           name: item.name,
           category: item.category,
           quantity: item.quantity,
           unit: item.unit,
-          expireDate: DateTime.now().add(Duration(days: suggestedExp)),
+          expireDate: item.daysUntilExpiry > 0 ? item.expireDate : DateTime.now().add(Duration(days: suggestedExp)),
           addedDate: DateTime.now(),
           location: suggestedLoc,
           imageUrl: item.imageUrl,
