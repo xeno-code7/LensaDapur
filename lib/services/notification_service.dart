@@ -10,6 +10,9 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
   bool _isInitialized = false;
 
+  // Track already notified items today to prevent repeated duplicate popups
+  final Set<String> _sentNotificationKeys = {};
+
   Future<void> init() async {
     if (_isInitialized) return;
 
@@ -68,13 +71,15 @@ class NotificationService {
     );
   }
 
-  /// Checks inventory items and triggers notifications for items where daysRemaining <= warningDaysThreshold
+  /// Checks inventory items and triggers notifications for items where daysRemaining <= warningDaysThreshold.
+  /// Prevents repeating duplicate notifications for items already notified today.
   Future<void> checkAndNotifyExpiringItems(
     List<FoodItem> items, {
     int warningDaysThreshold = 3,
   }) async {
     await init();
     final now = DateTime.now();
+    final dateKey = "${now.year}-${now.month}-${now.day}";
 
     for (var i = 0; i < items.length; i++) {
       final item = items[i];
@@ -82,6 +87,13 @@ class NotificationService {
 
       // Notify if days remaining is <= threshold and item is not expired more than 7 days ago
       if (differenceInDays <= warningDaysThreshold && differenceInDays >= -1) {
+        final notifKey = "${item.id}_${differenceInDays}_$dateKey";
+        if (_sentNotificationKeys.contains(notifKey)) {
+          // Already notified today for this item status, skip duplicate!
+          continue;
+        }
+
+        _sentNotificationKeys.add(notifKey);
         final notifId = item.id.hashCode.abs();
         String message;
         if (differenceInDays <= 0) {

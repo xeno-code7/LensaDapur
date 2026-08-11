@@ -646,7 +646,7 @@ class AppProvider with ChangeNotifier {
   bool _isSearchingAI = false;
   bool get isSearchingAI => _isSearchingAI;
   List<Recipe> _aiSearchResults = [];
-  List<Recipe> get aiSearchResults => _aiSearchResults;
+  List<Recipe> get aiSearchResults => _aiSearchResults.map((r) => _matchRecipeWithInventory(r)).toList();
   String _activeSearchQuery = '';
   String get activeSearchQuery => _activeSearchQuery;
 
@@ -771,46 +771,48 @@ class AppProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  // Dynamic Matching against real-time Inventory
-  List<Recipe> _getRecipesWithDynamicMatch() {
+  Recipe _matchRecipeWithInventory(Recipe recipe) {
     final inventoryNames = _inventory.map((i) => i.name.toLowerCase()).toList();
+    int availableCount = 0;
 
-    return _activeRecipes.map((recipe) {
-      int availableCount = 0;
-      final updatedIngredients = recipe.ingredients.map((ing) {
-        final ingNameClean = ing.name.toLowerCase();
-        final isAvailable = inventoryNames.any((invName) =>
-            invName.contains(ingNameClean) ||
-            ingNameClean.contains(invName) ||
-            _isKeyWordMatch(invName, ingNameClean));
+    final updatedIngredients = recipe.ingredients.map((ing) {
+      final ingNameClean = ing.name.toLowerCase();
+      final isAvailable = inventoryNames.any((invName) =>
+          invName.contains(ingNameClean) ||
+          ingNameClean.contains(invName) ||
+          _isKeyWordMatch(invName, ingNameClean));
 
-        if (isAvailable) availableCount++;
-        return RecipeIngredient(
-          name: ing.name,
-          amount: ing.amount,
-          isAvailableInInventory: isAvailable,
-        );
-      }).toList();
-
-      final matchPercent = (recipe.ingredients.isNotEmpty)
-          ? ((availableCount / recipe.ingredients.length) * 100).round()
-          : 100;
-
-      return Recipe(
-        id: recipe.id,
-        title: recipe.title,
-        description: recipe.description,
-        cookTimeMinutes: recipe.cookTimeMinutes,
-        difficulty: recipe.difficulty,
-        matchPercentage: matchPercent,
-        calories: recipe.calories,
-        servings: recipe.servings,
-        imageUrl: recipe.imageUrl,
-        ingredients: updatedIngredients,
-        steps: recipe.steps,
-        tags: recipe.tags,
+      if (isAvailable) availableCount++;
+      return RecipeIngredient(
+        name: ing.name,
+        amount: ing.amount,
+        isAvailableInInventory: isAvailable,
       );
     }).toList();
+
+    final matchPercent = (recipe.ingredients.isNotEmpty)
+        ? ((availableCount / recipe.ingredients.length) * 100).round()
+        : 100;
+
+    return Recipe(
+      id: recipe.id,
+      title: recipe.title,
+      description: recipe.description,
+      cookTimeMinutes: recipe.cookTimeMinutes,
+      difficulty: recipe.difficulty,
+      matchPercentage: matchPercent,
+      calories: recipe.calories,
+      servings: recipe.servings,
+      imageUrl: recipe.imageUrl,
+      ingredients: updatedIngredients,
+      steps: recipe.steps,
+      tags: recipe.tags,
+    );
+  }
+
+  // Dynamic Matching against real-time Inventory
+  List<Recipe> _getRecipesWithDynamicMatch() {
+    return _activeRecipes.map((recipe) => _matchRecipeWithInventory(recipe)).toList();
   }
 
   bool _isKeyWordMatch(String invName, String ingName) {
@@ -1023,9 +1025,14 @@ class AppProvider with ChangeNotifier {
   }
 
   void addToShoppingList(String name, String amount) {
+    final cleanName = name.trim().toLowerCase();
+    // Prevent duplicate entries of the same item name in shopping list
+    final exists = _shoppingList.any((i) => i.name.trim().toLowerCase() == cleanName);
+    if (exists) return;
+
     final newItem = ShoppingItem(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
-      name: name,
+      name: name.trim(),
       amount: amount,
     );
     _shoppingList.add(newItem);
@@ -1033,7 +1040,7 @@ class AppProvider with ChangeNotifier {
 
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
-      _shoppingService.addShoppingItem(user.uid, name, amount);
+      _shoppingService.addShoppingItem(user.uid, name.trim(), amount);
     }
   }
 
@@ -1112,14 +1119,9 @@ class AppProvider with ChangeNotifier {
   }
 
   void addMissingIngredientsToShopping(List<RecipeIngredient> missingItems) {
-    final user = FirebaseAuth.instance.currentUser;
     for (var item in missingItems) {
       addToShoppingList(item.name, item.amount);
-      if (user != null) {
-        _shoppingService.addShoppingItem(user.uid, item.name, item.amount);
-      }
     }
-    notifyListeners();
   }
 
   void confirmScannedItems() {
