@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
 import '../theme/app_theme.dart';
+import 'premium_upgrade_screen.dart';
 
 class AiAssistantScreen extends StatefulWidget {
   const AiAssistantScreen({super.key});
@@ -23,7 +24,14 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
 
   void _sendMessage(String message) {
     if (message.trim().isEmpty) return;
-    Provider.of<AppProvider>(context, listen: false).sendChatMessage(message);
+    final provider = Provider.of<AppProvider>(context, listen: false);
+
+    if (!provider.canSendAIChat) {
+      _showUpgradeLimitModal(context);
+      return;
+    }
+
+    provider.sendChatMessage(message);
     _textController.clear();
 
     Future.delayed(const Duration(milliseconds: 200), () {
@@ -179,6 +187,66 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  void _showUpgradeLimitModal(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
+                  color: Colors.orange,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 36),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                '⚠️ Batas Chat AI Gratis Tercapai (5/5)!',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Anda telah mencapai kuota 5 chat AI per hari untuk Akun Gratis.\nUpgrade ke Lensa Dapur Pro 👑 untuk konsultasi Koki AI 24/7 tanpa batas!',
+                style: TextStyle(fontSize: 13, color: Colors.grey),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const PremiumUpgradeScreen()),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF9D4D),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(Icons.workspace_premium_rounded, size: 20),
+                  label: const Text('Upgrade ke Pro Sekarang 👑', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

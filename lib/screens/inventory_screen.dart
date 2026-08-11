@@ -5,6 +5,7 @@ import '../providers/app_provider.dart';
 import '../services/ai_storage_helper.dart';
 import '../theme/app_theme.dart';
 import 'scan_camera_screen.dart';
+import 'premium_upgrade_screen.dart';
 
 class InventoryScreen extends StatefulWidget {
   const InventoryScreen({super.key});
@@ -32,6 +33,12 @@ class _InventoryScreenState extends State<InventoryScreen> with SingleTickerProv
   }
 
   void _showAddItemDialog() {
+    final provider = Provider.of<AppProvider>(context, listen: false);
+    if (!provider.canAddInventory) {
+      _showUpgradeLimitModal(context);
+      return;
+    }
+
     final nameController = TextEditingController();
     final qtyController = TextEditingController(text: '1');
     final categoryController = TextEditingController(text: 'Bahan Segar');
@@ -364,6 +371,7 @@ class _InventoryScreenState extends State<InventoryScreen> with SingleTickerProv
   Widget build(BuildContext context) {
     final provider = Provider.of<AppProvider>(context);
     final allItems = provider.inventory;
+    final isPro = provider.isProMember;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -429,9 +437,81 @@ class _InventoryScreenState extends State<InventoryScreen> with SingleTickerProv
       ),
       body: Column(
         children: [
+          // Capacity Indicator Bar (Free vs Pro)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: isPro ? const Color(0xFFFFF8E7) : Colors.white,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: isPro ? const Color(0xFFFFD700) : Colors.grey.shade300,
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    isPro ? Icons.workspace_premium_rounded : Icons.inventory_2_outlined,
+                    color: isPro ? Colors.orange : AppColors.primary,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              isPro
+                                  ? 'Kulkas Unlimited Active 👑'
+                                  : allItems.length > 15
+                                      ? '⚠️ Kapasitas Terlampaui: ${allItems.length} / 15 Bahan'
+                                      : 'Kapasitas Kulkas Gratis: ${allItems.length} / 15 Bahan',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: isPro
+                                    ? Colors.deepOrange
+                                    : allItems.length > 15
+                                        ? Colors.red.shade800
+                                        : Colors.black87,
+                              ),
+                            ),
+                            if (!isPro)
+                              Text(
+                                '${((allItems.length / 15) * 100).clamp(0, 100).toInt()}%',
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.grey),
+                              ),
+                          ],
+                        ),
+                        if (!isPro) ...[
+                          const SizedBox(height: 6),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: (allItems.length / 15).clamp(0.0, 1.0),
+                              backgroundColor: Colors.grey.shade200,
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                allItems.length >= 15 ? Colors.red : AppColors.primary,
+                              ),
+                              minHeight: 6,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
           // Search Field
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
             child: TextField(
               controller: _searchController,
               onChanged: (val) {
@@ -625,6 +705,66 @@ class _InventoryScreenState extends State<InventoryScreen> with SingleTickerProv
                     },
                   ),
                 ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _showUpgradeLimitModal(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
+                  color: Colors.orange,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 36),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                '⚠️ Batas Kulkas Gratis Penuh (15/15)!',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Anda telah mencapai batas 15 bahan makanan untuk Akun Gratis.\nUpgrade ke Lensa Dapur Pro 👑 untuk simpan stok kulkas tanpa batas!',
+                style: TextStyle(fontSize: 13, color: Colors.grey),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const PremiumUpgradeScreen()),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF9D4D),
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(Icons.workspace_premium_rounded, size: 20),
+                  label: const Text('Upgrade ke Pro Sekarang 👑', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                ),
               ),
             ],
           ),

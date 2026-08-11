@@ -168,6 +168,13 @@ class AppProvider with ChangeNotifier {
               );
             }
             _isProMember = data['isProMember'] == true;
+            if (data['proExpiryDate'] != null) {
+              _proExpiryDate = DateTime.tryParse(data['proExpiryDate'].toString());
+            } else if (_isProMember && _proExpiryDate == null) {
+              _proExpiryDate = DateTime.now().add(const Duration(days: 30));
+            }
+            _isAutoRenew = data['isAutoRenew'] != false;
+            _checkProSubscriptionStatus();
           } else {
             _wasteStats = WasteStats(
               moneySavedRupiah: 0,
@@ -177,6 +184,8 @@ class AppProvider with ChangeNotifier {
               rescuedItemsCount: 0,
             );
             _isProMember = false;
+            _proExpiryDate = null;
+            _isAutoRenew = true;
           }
           notifyListeners();
         });
@@ -592,7 +601,13 @@ class AppProvider with ChangeNotifier {
     ],
   ];
 
-  late List<Recipe> _activeRecipes = List.from(_recipePools[0]);
+  static int get _dailyPoolIndex {
+    final now = DateTime.now();
+    final dayOfYear = now.difference(DateTime(now.year, 1, 1)).inDays;
+    return dayOfYear % 5;
+  }
+
+  late List<Recipe> _activeRecipes = List.from(_recipePools[_dailyPoolIndex]);
 
   // Waste Stats (Starts at 0 for fresh testing)
   WasteStats _wasteStats = WasteStats(
@@ -639,8 +654,107 @@ class AppProvider with ChangeNotifier {
     ),
   ];
 
-  // Pro Subscription State
+  // Pro Subscription State & Limits
   bool _isProMember = false;
+  DateTime? _proExpiryDate;
+  bool _isAutoRenew = true;
+
+  // Free Tier Limits
+  static const int freeInventoryLimit = 15;
+  static const int freeDailyChatLimit = 5;
+  static const int freeDailySearchLimit = 4;
+
+  // Usage Tracking
+  int _dailyChatCount = 0;
+  int _dailySearchCount = 0;
+  DateTime _lastUsageDate = DateTime.now();
+
+  bool get isProMember {
+    _checkProSubscriptionStatus();
+    return _isProMember;
+  }
+  DateTime? get proExpiryDate => _proExpiryDate;
+  bool get isAutoRenew => _isAutoRenew;
+
+  int get dailyChatCount => _dailyChatCount;
+  int get dailySearchCount => _dailySearchCount;
+
+  bool get canAddInventory => _isProMember || _inventory.length < freeInventoryLimit;
+  bool get canSendAIChat {
+    _resetDailyLimitsIfNeeded();
+    return _isProMember || _dailyChatCount < freeDailyChatLimit;
+  }
+  bool get canSearchAIRecipe {
+    _resetDailyLimitsIfNeeded();
+    return _isProMember || _dailySearchCount < freeDailySearchLimit;
+  }
+
+  void _resetDailyLimitsIfNeeded() {
+    final now = DateTime.now();
+    if (now.day != _lastUsageDate.day || now.month != _lastUsageDate.month || now.year != _lastUsageDate.year) {
+      _dailyChatCount = 0;
+      _dailySearchCount = 0;
+      _lastUsageDate = now;
+    }
+  }
+
+  void _checkProSubscriptionStatus() {
+    if (_isProMember && _proExpiryDate != null) {
+      if (DateTime.now().isAfter(_proExpiryDate!)) {
+        if (!_isAutoRenew) {
+          // Subscription expired and auto-renew was cancelled by user
+          _isProMember = false;
+          _updateProStatusInFirestore(false, null, false);
+        } else {
+          // Extend subscription automatically for testing/renewal
+          _proExpiryDate = DateTime.now().add(const Duration(days: 30));
+          _updateProStatusInFirestore(true, _proExpiryDate, true);
+        }
+      }
+    }
+  }
+
+  Future<void> upgradeToPro() async {
+    await setProMemberStatus(true);
+  }
+
+  Future<void> setProMemberStatus(bool isPro, {int durationDays = 30}) async {
+    _isProMember = isPro;
+    _isAutoRenew = isPro;
+    _proExpiryDate = isPro ? DateTime.now().add(Duration(days: durationDays)) : null;
+    notifyListeners();
+
+    await _updateProStatusInFirestore(_isProMember, _proExpiryDate, _isAutoRenew);
+  }
+
+  Future<void> cancelProAutoRenewal() async {
+    _isAutoRenew = false;
+    notifyListeners();
+
+    await _updateProStatusInFirestore(_isProMember, _proExpiryDate, false);
+  }
+
+  Future<void> renewProSubscription({int durationDays = 30}) async {
+    _isProMember = true;
+    _isAutoRenew = true;
+    _proExpiryDate = DateTime.now().add(Duration(days: durationDays));
+    notifyListeners();
+
+    await _updateProStatusInFirestore(true, _proExpiryDate, true);
+  }
+
+  Future<void> _updateProStatusInFirestore(bool isPro, DateTime? expiry, bool autoRenew) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      try {
+        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+          'isProMember': isPro,
+          'proExpiryDate': expiry?.toIso8601String(),
+          'isAutoRenew': autoRenew,
+        }, SetOptions(merge: true));
+      } catch (_) {}
+    }
+  }
 
   // AI Search Recipe State
   bool _isSearchingAI = false;
@@ -651,7 +765,6 @@ class AppProvider with ChangeNotifier {
   String get activeSearchQuery => _activeSearchQuery;
 
   // Getters
-  bool get isProMember => _isProMember;
   List<FoodItem> get inventory => _inventory;
   List<Recipe> get recipes => _getRecipesWithDynamicMatch();
   WasteStats get wasteStats => _wasteStats;
@@ -670,10 +783,20 @@ class AppProvider with ChangeNotifier {
       return;
     }
 
+    if (!canSearchAIRecipe) {
+      // Free limit reached
+      _isSearchingAI = false;
+      notifyListeners();
+      return;
+    }
+
     if (_activeSearchQuery == clean && !_isSearchingAI) return;
 
     _activeSearchQuery = clean;
     _isSearchingAI = true;
+    if (!_isProMember) {
+      _dailySearchCount++;
+    }
     notifyListeners();
 
     try {
@@ -899,16 +1022,6 @@ class AppProvider with ChangeNotifier {
   }
 
   // Actions
-  void upgradeToPro() {
-    _isProMember = true;
-    notifyListeners();
-
-    final user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
-      AuthService().updateUserProStatus(user.uid, true);
-    }
-  }
-
   int _expiryWarningDays = 3; // Default 3 hari sebelum kadaluarsa
   int get expiryWarningDays => _expiryWarningDays;
 
@@ -1133,6 +1246,10 @@ class AppProvider with ChangeNotifier {
   }
 
   void sendChatMessage(String text) {
+    if (!canSendAIChat) return;
+    if (!_isProMember) {
+      _dailyChatCount++;
+    }
     addChatMessage(text, isUser: true);
   }
 

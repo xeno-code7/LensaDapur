@@ -91,22 +91,24 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Hai, Chef Dapur! 👋',
-                              style: TextStyle(
+                              provider.isProMember ? 'Hai, Pro Chef 👑' : 'Hai, Chef Dapur! 👋',
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            SizedBox(height: 4),
+                            const SizedBox(height: 4),
                             Text(
-                              'Stok kulkas aman & terkendali hari ini.',
-                              style: TextStyle(color: Colors.white70, fontSize: 13),
+                              provider.isProMember
+                                  ? 'Kulkas Unlimited & AI Koki 24/7 Aktif ⚡'
+                                  : 'Stok kulkas aman & terkendali hari ini.',
+                              style: const TextStyle(color: Colors.white70, fontSize: 13),
                             ),
                           ],
                         ),
